@@ -1,0 +1,5 @@
+schema_version,record_type,id,display_name,label,url,platform_id,creator_ids,group_ids,primary_storage_group_id,aliases,priority,language,ownership,content_type,notes
+1,platforms,11111111-1111-4111-8111-111111111111,Fixture network,,,,,,,,,,,,
+1,groups,22222222-2222-4222-8222-222222222222,Fixture group,,,,,,,,,,,,
+1,creators,33333333-3333-4333-8333-333333333333,Fixture creator,,,,,22222222-2222-4222-8222-222222222222,22222222-2222-4222-8222-222222222222,Fixture alias,normal,en,,,Synthetic example only
+1,sources,44444444-4444-4444-8444-444444444444,,Fixture account,https://example.com/fixture,11111111-1111-4111-8111-111111111111,33333333-3333-4333-8333-333333333333,22222222-2222-4222-8222-222222222222,,,normal,,unknown,other,

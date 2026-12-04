@@ -1,0 +1,2 @@
+# Preserve exact bytes, including checksum-verified migrations and contracts.
+* -text

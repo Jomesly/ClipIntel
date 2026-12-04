@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "SourceRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "format": "uuid",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 1,
+          "title": "Expected Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_id",
+        "expected_revision"
+      ],
+      "title": "SourceRequest",
+      "type": "object"
+    },
+    "BindingConfirm": {
+      "additionalProperties": false,
+      "properties": {
+        "preview_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Preview Id",
+          "type": "string"
+        },
+        "digest": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Digest",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 1,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "preview_id",
+        "digest",
+        "expected_revision"
+      ],
+      "title": "BindingConfirm",
+      "type": "object"
+    },
+    "SettingsPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 1,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "patch": {
+          "additionalProperties": true,
+          "title": "Patch",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "patch"
+      ],
+      "title": "SettingsPatch",
+      "type": "object"
+    },
+    "RefreshRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Revision"
+        }
+      },
+      "title": "RefreshRequest",
+      "type": "object"
+    }
+  },
+  "outputs": {
+    "CandidateOutput": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "content_id": {
+          "title": "Content Id",
+          "type": "string"
+        },
+        "account_id": {
+          "title": "Account Id",
+          "type": "string"
+        },
+        "provider_content_id": {
+          "title": "Provider Content Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "discovered_at": {
+          "title": "Discovered At",
+          "type": "string"
+        },
+        "discovery_date": {
+          "title": "Discovery Date",
+          "type": "string"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "vod_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vod Id"
+        },
+        "vod_offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vod Offset"
+        },
+        "view_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View Count"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "coverage": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Coverage",
+          "type": "number"
+        },
+        "ranking": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ranking"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "source_labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Labels",
+          "type": "array"
+        },
+        "states": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "States",
+          "type": "object"
+        },
+        "fixture": {
+          "default": false,
+          "title": "Fixture",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "content_id",
+        "account_id",
+        "provider_content_id",
+        "title",
+        "url",
+        "discovered_at",
+        "discovery_date"
+      ],
+      "title": "CandidateOutput",
+      "type": "object"
+    },
+    "CandidatePageOutput": {
+      "$defs": {
+        "CandidateOutput": {
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "content_id": {
+              "title": "Content Id",
+              "type": "string"
+            },
+            "account_id": {
+              "title": "Account Id",
+              "type": "string"
+            },
+            "provider_content_id": {
+              "title": "Provider Content Id",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            },
+            "discovered_at": {
+              "title": "Discovered At",
+              "type": "string"
+            },
+            "discovery_date": {
+              "title": "Discovery Date",
+              "type": "string"
+            },
+            "created_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Created At"
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Duration"
+            },
+            "vod_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Vod Id"
+            },
+            "vod_offset": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Vod Offset"
+            },
+            "view_count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "View Count"
+            },
+            "score": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Score"
+            },
+            "coverage": {
+              "default": 0,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Coverage",
+              "type": "number"
+            },
+            "ranking": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Ranking"
+            },
+            "source_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Ids",
+              "type": "array"
+            },
+            "source_labels": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Labels",
+              "type": "array"
+            },
+            "states": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "title": "States",
+              "type": "object"
+            },
+            "fixture": {
+              "default": false,
+              "title": "Fixture",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "content_id",
+            "account_id",
+            "provider_content_id",
+            "title",
+            "url",
+            "discovered_at",
+            "discovery_date"
+          ],
+          "title": "CandidateOutput",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CandidateOutput"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "CandidatePageOutput",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "groups": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "display_name"
+      ],
+      "title": "GroupInput",
+      "type": "object"
+    },
+    "creators": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "priority": {
+          "default": "normal",
+          "enum": [
+            "high",
+            "normal",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "language": {
+          "default": "en",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Language",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Notes",
+          "type": "string"
+        },
+        "profile_label": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Profile Label",
+          "type": "string"
+        },
+        "editing_preset": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Editing Preset",
+          "type": "string"
+        },
+        "monitoring_interval": {
+          "anyOf": [
+            {
+              "maximum": 604800,
+              "minimum": 60,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Monitoring Interval"
+        },
+        "monitoring_schedule": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Monitoring Schedule",
+          "type": "string"
+        },
+        "group_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Group Ids",
+          "type": "array"
+        },
+        "primary_storage_group_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primary Storage Group Id"
+        }
+      },
+      "required": [
+        "display_name"
+      ],
+      "title": "CreatorInput",
+      "type": "object"
+    },
+    "platforms": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "adapter_key": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9_-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter Key"
+        }
+      },
+      "required": [
+        "display_name"
+      ],
+      "title": "PlatformInput",
+      "type": "object"
+    },
+    "sources": {
+      "additionalProperties": false,
+      "properties": {
+        "platform_id": {
+          "format": "uuid",
+          "title": "Platform Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "canonical_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Canonical Id"
+        },
+        "content_type": {
+          "default": "other",
+          "enum": [
+            "live",
+            "vod",
+            "clips",
+            "long-form",
+            "shorts",
+            "podcast",
+            "other"
+          ],
+          "title": "Content Type",
+          "type": "string"
+        },
+        "ownership": {
+          "default": "unknown",
+          "enum": [
+            "creator-owned",
+            "group-owned",
+            "approved-third-party",
+            "unknown"
+          ],
+          "title": "Ownership",
+          "type": "string"
+        },
+        "priority": {
+          "default": "normal",
+          "enum": [
+            "high",
+            "normal",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "monitoring_interval": {
+          "anyOf": [
+            {
+              "maximum": 604800,
+              "minimum": 60,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Monitoring Interval"
+        },
+        "creator_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Creator Ids",
+          "type": "array"
+        },
+        "group_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Group Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "platform_id",
+        "label",
+        "url"
+      ],
+      "title": "SourceInput",
+      "type": "object"
+    },
+    "permission": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "acquisition",
+            "usage"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "default": "UNKNOWN",
+          "enum": [
+            "UNKNOWN",
+            "VERIFIED",
+            "DENIED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "mechanism": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Mechanism",
+          "type": "string"
+        },
+        "scope": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Scope",
+          "type": "string"
+        },
+        "evidence_reference": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Evidence Reference",
+          "type": "string"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "title": "Checked At",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revoked At"
+        }
+      },
+      "required": [
+        "kind",
+        "checked_at"
+      ],
+      "title": "PermissionEvidenceInput",
+      "type": "object"
+    }
+  }
+}

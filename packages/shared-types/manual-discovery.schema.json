@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "ManualInput": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "platform_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform Id"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "creator_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Creator Ids",
+          "type": "array"
+        },
+        "group_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Group Ids",
+          "type": "array"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Title",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Notes",
+          "type": "string"
+        },
+        "start_ms": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Ms"
+        },
+        "end_ms": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Ms"
+        },
+        "priority": {
+          "default": "normal",
+          "enum": [
+            "high",
+            "normal",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "ManualInput",
+      "type": "object"
+    },
+    "ManualPatch": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 1,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "patch": {
+          "additionalProperties": true,
+          "title": "Patch",
+          "type": "object"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "patch"
+      ],
+      "title": "ManualPatch",
+      "type": "object"
+    },
+    "SegmentInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_link_revision": {
+          "minimum": 1,
+          "title": "Expected Link Revision",
+          "type": "integer"
+        },
+        "start_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Ms"
+        }
+      },
+      "required": [
+        "expected_link_revision",
+        "start_ms"
+      ],
+      "title": "SegmentInput",
+      "type": "object"
+    }
+  },
+  "outputs": {
+    "ManualOutput": {
+      "$defs": {
+        "ManualSegmentOutput": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "link_id": {
+              "title": "Link Id",
+              "type": "string"
+            },
+            "start_ms": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "Start Ms",
+              "type": "integer"
+            },
+            "end_ms": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Ms"
+            },
+            "selection_method": {
+              "enum": [
+                "human-selected",
+                "user-url"
+              ],
+              "title": "Selection Method",
+              "type": "string"
+            },
+            "selection_state": {
+              "enum": [
+                "start-only",
+                "bounded"
+              ],
+              "title": "Selection State",
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "user",
+                "fixture"
+              ],
+              "title": "Origin",
+              "type": "string"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "created_at": {
+              "title": "Created At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "link_id",
+            "start_ms",
+            "end_ms",
+            "selection_method",
+            "selection_state",
+            "origin",
+            "revision",
+            "created_at"
+          ],
+          "title": "ManualSegmentOutput",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "platform_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Platform Id"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Id"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "canonical_identity": {
+          "title": "Canonical Identity",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        },
+        "creator_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Creator Ids",
+          "type": "array"
+        },
+        "group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Group Ids",
+          "type": "array"
+        },
+        "discovered_at": {
+          "title": "Discovered At",
+          "type": "string"
+        },
+        "discovery_date": {
+          "title": "Discovery Date",
+          "type": "string"
+        },
+        "discovery_time": {
+          "title": "Discovery Time",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "normal",
+            "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "acquisition_status": {
+          "enum": [
+            "UNKNOWN",
+            "VERIFIED",
+            "DENIED"
+          ],
+          "title": "Acquisition Status",
+          "type": "string"
+        },
+        "usage_status": {
+          "enum": [
+            "UNKNOWN",
+            "VERIFIED",
+            "DENIED"
+          ],
+          "title": "Usage Status",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "user",
+            "fixture"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "fixture": {
+          "title": "Fixture",
+          "type": "boolean"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "selection_state": {
+          "enum": [
+            "none",
+            "start-only",
+            "bounded",
+            "multiple"
+          ],
+          "title": "Selection State",
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/ManualSegmentOutput"
+          },
+          "title": "Segments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "platform_id",
+        "source_id",
+        "url",
+        "canonical_identity",
+        "title",
+        "notes",
+        "creator_ids",
+        "group_ids",
+        "discovered_at",
+        "discovery_date",
+        "discovery_time",
+        "priority",
+        "acquisition_status",
+        "usage_status",
+        "origin",
+        "fixture",
+        "revision",
+        "selection_state",
+        "segments"
+      ],
+      "title": "ManualOutput",
+      "type": "object"
+    },
+    "ManualPageOutput": {
+      "$defs": {
+        "ManualOutput": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "platform_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Platform Id"
+            },
+            "source_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            },
+            "canonical_identity": {
+              "title": "Canonical Identity",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "notes": {
+              "title": "Notes",
+              "type": "string"
+            },
+            "creator_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Creator Ids",
+              "type": "array"
+            },
+            "group_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Group Ids",
+              "type": "array"
+            },
+            "discovered_at": {
+              "title": "Discovered At",
+              "type": "string"
+            },
+            "discovery_date": {
+              "title": "Discovery Date",
+              "type": "string"
+            },
+            "discovery_time": {
+              "title": "Discovery Time",
+              "type": "string"
+            },
+            "priority": {
+              "enum": [
+                "high",
+                "normal",
+                "low"
+              ],
+              "title": "Priority",
+              "type": "string"
+            },
+            "acquisition_status": {
+              "enum": [
+                "UNKNOWN",
+                "VERIFIED",
+                "DENIED"
+              ],
+              "title": "Acquisition Status",
+              "type": "string"
+            },
+            "usage_status": {
+              "enum": [
+                "UNKNOWN",
+                "VERIFIED",
+                "DENIED"
+              ],
+              "title": "Usage Status",
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "user",
+                "fixture"
+              ],
+              "title": "Origin",
+              "type": "string"
+            },
+            "fixture": {
+              "title": "Fixture",
+              "type": "boolean"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "selection_state": {
+              "enum": [
+                "none",
+                "start-only",
+                "bounded",
+                "multiple"
+              ],
+              "title": "Selection State",
+              "type": "string"
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/$defs/ManualSegmentOutput"
+              },
+              "title": "Segments",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "platform_id",
+            "source_id",
+            "url",
+            "canonical_identity",
+            "title",
+            "notes",
+            "creator_ids",
+            "group_ids",
+            "discovered_at",
+            "discovery_date",
+            "discovery_time",
+            "priority",
+            "acquisition_status",
+            "usage_status",
+            "origin",
+            "fixture",
+            "revision",
+            "selection_state",
+            "segments"
+          ],
+          "title": "ManualOutput",
+          "type": "object"
+        },
+        "ManualSegmentOutput": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "link_id": {
+              "title": "Link Id",
+              "type": "string"
+            },
+            "start_ms": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "Start Ms",
+              "type": "integer"
+            },
+            "end_ms": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Ms"
+            },
+            "selection_method": {
+              "enum": [
+                "human-selected",
+                "user-url"
+              ],
+              "title": "Selection Method",
+              "type": "string"
+            },
+            "selection_state": {
+              "enum": [
+                "start-only",
+                "bounded"
+              ],
+              "title": "Selection State",
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "user",
+                "fixture"
+              ],
+              "title": "Origin",
+              "type": "string"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "created_at": {
+              "title": "Created At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "link_id",
+            "start_ms",
+            "end_ms",
+            "selection_method",
+            "selection_state",
+            "origin",
+            "revision",
+            "created_at"
+          ],
+          "title": "ManualSegmentOutput",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ManualOutput"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "ManualPageOutput",
+      "type": "object"
+    }
+  }
+}

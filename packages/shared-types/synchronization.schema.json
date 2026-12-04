@@ -1,0 +1,1448 @@
+{
+  "schema_version": 1,
+  "models": {
+    "SyncEnvelope": {
+      "$defs": {
+        "ContentMetadata": {
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "maxLength": 4096,
+              "title": "Url",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 4000,
+              "title": "Title",
+              "type": "string"
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Duration"
+            },
+            "vod_id": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Vod Id"
+            },
+            "vod_offset": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Vod Offset"
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Language"
+            },
+            "view_count": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "View Count"
+            },
+            "availability": {
+              "default": "available",
+              "enum": [
+                "available",
+                "unavailable"
+              ],
+              "title": "Availability",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url",
+            "title"
+          ],
+          "title": "ContentMetadata",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "scope_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "account_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "namespace": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Namespace",
+          "type": "string"
+        },
+        "provider_content_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Provider Content Id",
+          "type": "string"
+        },
+        "config_generation": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Config Generation",
+          "type": "string"
+        },
+        "authority_generation": {
+          "minimum": 0,
+          "title": "Authority Generation",
+          "type": "integer"
+        },
+        "policy_generation": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Policy Generation",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "discovered_at": {
+          "format": "date-time",
+          "title": "Discovered At",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "provenance": {
+          "enum": [
+            "fixture",
+            "provider"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "metadata": {
+          "$ref": "#/$defs/ContentMetadata"
+        }
+      },
+      "required": [
+        "id",
+        "owner_id",
+        "scope_id",
+        "account_id",
+        "namespace",
+        "provider_content_id",
+        "config_generation",
+        "authority_generation",
+        "policy_generation",
+        "sequence",
+        "discovered_at",
+        "observed_at",
+        "expires_at",
+        "provenance",
+        "metadata"
+      ],
+      "title": "SyncEnvelope",
+      "type": "object"
+    },
+    "SyncPage": {
+      "$defs": {
+        "ContentMetadata": {
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "maxLength": 4096,
+              "title": "Url",
+              "type": "string"
+            },
+            "title": {
+              "maxLength": 4000,
+              "title": "Title",
+              "type": "string"
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Duration"
+            },
+            "vod_id": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Vod Id"
+            },
+            "vod_offset": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Vod Offset"
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Language"
+            },
+            "view_count": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "View Count"
+            },
+            "availability": {
+              "default": "available",
+              "enum": [
+                "available",
+                "unavailable"
+              ],
+              "title": "Availability",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url",
+            "title"
+          ],
+          "title": "ContentMetadata",
+          "type": "object"
+        },
+        "SyncEnvelope": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Id",
+              "type": "string"
+            },
+            "owner_id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Owner Id",
+              "type": "string"
+            },
+            "scope_id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Scope Id",
+              "type": "string"
+            },
+            "account_id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Account Id",
+              "type": "string"
+            },
+            "namespace": {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "title": "Namespace",
+              "type": "string"
+            },
+            "provider_content_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Provider Content Id",
+              "type": "string"
+            },
+            "config_generation": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Config Generation",
+              "type": "string"
+            },
+            "authority_generation": {
+              "minimum": 0,
+              "title": "Authority Generation",
+              "type": "integer"
+            },
+            "policy_generation": {
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Policy Generation",
+              "type": "string"
+            },
+            "sequence": {
+              "minimum": 1,
+              "title": "Sequence",
+              "type": "integer"
+            },
+            "discovered_at": {
+              "format": "date-time",
+              "title": "Discovered At",
+              "type": "string"
+            },
+            "observed_at": {
+              "format": "date-time",
+              "title": "Observed At",
+              "type": "string"
+            },
+            "expires_at": {
+              "format": "date-time",
+              "title": "Expires At",
+              "type": "string"
+            },
+            "created_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Created At"
+            },
+            "provenance": {
+              "enum": [
+                "fixture",
+                "provider"
+              ],
+              "title": "Provenance",
+              "type": "string"
+            },
+            "metadata": {
+              "$ref": "#/$defs/ContentMetadata"
+            }
+          },
+          "required": [
+            "id",
+            "owner_id",
+            "scope_id",
+            "account_id",
+            "namespace",
+            "provider_content_id",
+            "config_generation",
+            "authority_generation",
+            "policy_generation",
+            "sequence",
+            "discovered_at",
+            "observed_at",
+            "expires_at",
+            "provenance",
+            "metadata"
+          ],
+          "title": "SyncEnvelope",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "owner_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "scope_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "stream_epoch": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Stream Epoch",
+          "type": "string"
+        },
+        "after_cursor": {
+          "minimum": 0,
+          "title": "After Cursor",
+          "type": "integer"
+        },
+        "upper_watermark": {
+          "minimum": 0,
+          "title": "Upper Watermark",
+          "type": "integer"
+        },
+        "next_cursor": {
+          "minimum": 0,
+          "title": "Next Cursor",
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/SyncEnvelope"
+          },
+          "maxItems": 100,
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "owner_id",
+        "scope_id",
+        "stream_epoch",
+        "after_cursor",
+        "upper_watermark",
+        "next_cursor",
+        "events"
+      ],
+      "title": "SyncPage",
+      "type": "object"
+    },
+    "ConfigChunk": {
+      "$defs": {
+        "ConfigAssociation": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "creator",
+                "group"
+              ],
+              "title": "Kind",
+              "type": "string"
+            },
+            "target_id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Target Id",
+              "type": "string"
+            },
+            "active": {
+              "title": "Active",
+              "type": "boolean"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "target_id",
+            "active",
+            "revision"
+          ],
+          "title": "ConfigAssociation",
+          "type": "object"
+        },
+        "ConfigPermissions": {
+          "additionalProperties": false,
+          "properties": {
+            "acquisition": {
+              "enum": [
+                "UNKNOWN",
+                "VERIFIED",
+                "DENIED"
+              ],
+              "title": "Acquisition",
+              "type": "string"
+            },
+            "usage": {
+              "enum": [
+                "UNKNOWN",
+                "VERIFIED",
+                "DENIED"
+              ],
+              "title": "Usage",
+              "type": "string"
+            }
+          },
+          "required": [
+            "acquisition",
+            "usage"
+          ],
+          "title": "ConfigPermissions",
+          "type": "object"
+        },
+        "CreatorConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "creators",
+              "title": "Kind",
+              "type": "string"
+            },
+            "data": {
+              "$ref": "#/$defs/CreatorData"
+            }
+          },
+          "required": [
+            "kind",
+            "data"
+          ],
+          "title": "CreatorConfig",
+          "type": "object"
+        },
+        "CreatorData": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Id",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "display_name": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Display Name",
+              "type": "string"
+            },
+            "storage_label": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Storage Label",
+              "type": "string"
+            },
+            "active": {
+              "default": true,
+              "title": "Active",
+              "type": "boolean"
+            },
+            "deactivated_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Deactivated At"
+            },
+            "priority": {
+              "default": "normal",
+              "enum": [
+                "low",
+                "normal",
+                "high"
+              ],
+              "title": "Priority",
+              "type": "string"
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Language"
+            },
+            "monitoring_interval": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Monitoring Interval"
+            },
+            "primary_storage_group_id": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Primary Storage Group Id"
+            },
+            "group_ids": {
+              "items": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "title": "Group Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "title": "CreatorData",
+          "type": "object"
+        },
+        "DiscoverySettingsData": {
+          "additionalProperties": false,
+          "properties": {
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "paused": {
+              "default": true,
+              "title": "Paused",
+              "type": "boolean"
+            },
+            "backfill_hours": {
+              "default": 24,
+              "maximum": 168,
+              "minimum": 1,
+              "title": "Backfill Hours",
+              "type": "integer"
+            },
+            "overlap_minutes": {
+              "default": 5,
+              "maximum": 60,
+              "minimum": 0,
+              "title": "Overlap Minutes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "revision"
+          ],
+          "title": "DiscoverySettingsData",
+          "type": "object"
+        },
+        "GroupConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "groups",
+              "title": "Kind",
+              "type": "string"
+            },
+            "data": {
+              "$ref": "#/$defs/GroupData"
+            }
+          },
+          "required": [
+            "kind",
+            "data"
+          ],
+          "title": "GroupConfig",
+          "type": "object"
+        },
+        "GroupData": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Id",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "display_name": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Display Name",
+              "type": "string"
+            },
+            "storage_label": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Storage Label",
+              "type": "string"
+            },
+            "active": {
+              "default": true,
+              "title": "Active",
+              "type": "boolean"
+            },
+            "deactivated_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Deactivated At"
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "title": "GroupData",
+          "type": "object"
+        },
+        "MonitorAccountData": {
+          "additionalProperties": false,
+          "properties": {
+            "account_id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Account Id",
+              "type": "string"
+            },
+            "namespace": {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "title": "Namespace",
+              "type": "string"
+            },
+            "provider_account_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Provider Account Id",
+              "type": "string"
+            },
+            "config_generation": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Config Generation",
+              "type": "string"
+            },
+            "policy_generation": {
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Policy Generation",
+              "type": "string"
+            },
+            "policy_expires_at": {
+              "format": "date-time",
+              "title": "Policy Expires At",
+              "type": "string"
+            },
+            "observed_at": {
+              "format": "date-time",
+              "title": "Observed At",
+              "type": "string"
+            },
+            "expires_at": {
+              "format": "date-time",
+              "title": "Expires At",
+              "type": "string"
+            },
+            "provenance": {
+              "enum": [
+                "fixture",
+                "provider"
+              ],
+              "title": "Provenance",
+              "type": "string"
+            },
+            "enabled": {
+              "title": "Enabled",
+              "type": "boolean"
+            },
+            "interval_seconds": {
+              "maximum": 604800,
+              "minimum": 60,
+              "title": "Interval Seconds",
+              "type": "integer"
+            },
+            "checkpoint": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": "Checkpoint",
+              "type": "object"
+            },
+            "project_reference": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Project Reference"
+            },
+            "binding_ids": {
+              "items": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "title": "Binding Ids",
+              "type": "array"
+            },
+            "source_ids": {
+              "items": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "title": "Source Ids",
+              "type": "array"
+            },
+            "metrics_permitted": {
+              "default": false,
+              "title": "Metrics Permitted",
+              "type": "boolean"
+            },
+            "ranking_permitted": {
+              "default": false,
+              "title": "Ranking Permitted",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "account_id",
+            "namespace",
+            "provider_account_id",
+            "config_generation",
+            "policy_generation",
+            "policy_expires_at",
+            "observed_at",
+            "expires_at",
+            "provenance",
+            "enabled",
+            "interval_seconds",
+            "binding_ids",
+            "source_ids"
+          ],
+          "title": "MonitorAccountData",
+          "type": "object"
+        },
+        "MonitorConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "monitor_accounts",
+              "title": "Kind",
+              "type": "string"
+            },
+            "data": {
+              "$ref": "#/$defs/MonitorAccountData"
+            }
+          },
+          "required": [
+            "kind",
+            "data"
+          ],
+          "title": "MonitorConfig",
+          "type": "object"
+        },
+        "PlatformConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "platforms",
+              "title": "Kind",
+              "type": "string"
+            },
+            "data": {
+              "$ref": "#/$defs/PlatformData"
+            }
+          },
+          "required": [
+            "kind",
+            "data"
+          ],
+          "title": "PlatformConfig",
+          "type": "object"
+        },
+        "PlatformData": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Id",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "display_name": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Display Name",
+              "type": "string"
+            },
+            "adapter_key": {
+              "anyOf": [
+                {
+                  "pattern": "^[a-z0-9_-]{1,80}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Adapter Key"
+            },
+            "active": {
+              "default": true,
+              "title": "Active",
+              "type": "boolean"
+            },
+            "deactivated_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Deactivated At"
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "title": "PlatformData",
+          "type": "object"
+        },
+        "SettingsConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "discovery_settings",
+              "title": "Kind",
+              "type": "string"
+            },
+            "data": {
+              "$ref": "#/$defs/DiscoverySettingsData"
+            }
+          },
+          "required": [
+            "kind",
+            "data"
+          ],
+          "title": "SettingsConfig",
+          "type": "object"
+        },
+        "SourceConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "sources",
+              "title": "Kind",
+              "type": "string"
+            },
+            "data": {
+              "$ref": "#/$defs/SourceData"
+            }
+          },
+          "required": [
+            "kind",
+            "data"
+          ],
+          "title": "SourceConfig",
+          "type": "object"
+        },
+        "SourceData": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Id",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 1,
+              "title": "Revision",
+              "type": "integer"
+            },
+            "platform_id": {
+              "anyOf": [
+                {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Platform Id"
+            },
+            "label": {
+              "default": "",
+              "maxLength": 200,
+              "title": "Label",
+              "type": "string"
+            },
+            "url": {
+              "default": "",
+              "maxLength": 4096,
+              "title": "Url",
+              "type": "string"
+            },
+            "canonical_id": {
+              "anyOf": [
+                {
+                  "maxLength": 4096,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Canonical Id"
+            },
+            "content_type": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Content Type"
+            },
+            "ownership": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Ownership"
+            },
+            "priority": {
+              "default": "normal",
+              "enum": [
+                "low",
+                "normal",
+                "high"
+              ],
+              "title": "Priority",
+              "type": "string"
+            },
+            "monitoring_interval": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Monitoring Interval"
+            },
+            "active": {
+              "default": true,
+              "title": "Active",
+              "type": "boolean"
+            },
+            "deactivated_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Deactivated At"
+            },
+            "creator_ids": {
+              "items": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "title": "Creator Ids",
+              "type": "array"
+            },
+            "group_ids": {
+              "items": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "type": "string"
+              },
+              "title": "Group Ids",
+              "type": "array"
+            },
+            "effective_enabled": {
+              "default": false,
+              "title": "Effective Enabled",
+              "type": "boolean"
+            },
+            "associations": {
+              "items": {
+                "$ref": "#/$defs/ConfigAssociation"
+              },
+              "title": "Associations",
+              "type": "array"
+            },
+            "permissions": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ConfigPermissions"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "title": "SourceData",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "epoch": {
+          "minimum": 0,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "total": {
+          "minimum": 1,
+          "title": "Total",
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "records": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "creators": "#/$defs/CreatorConfig",
+                "discovery_settings": "#/$defs/SettingsConfig",
+                "groups": "#/$defs/GroupConfig",
+                "monitor_accounts": "#/$defs/MonitorConfig",
+                "platforms": "#/$defs/PlatformConfig",
+                "sources": "#/$defs/SourceConfig"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/GroupConfig"
+              },
+              {
+                "$ref": "#/$defs/CreatorConfig"
+              },
+              {
+                "$ref": "#/$defs/PlatformConfig"
+              },
+              {
+                "$ref": "#/$defs/SourceConfig"
+              },
+              {
+                "$ref": "#/$defs/SettingsConfig"
+              },
+              {
+                "$ref": "#/$defs/MonitorConfig"
+              }
+            ]
+          },
+          "maxItems": 50,
+          "title": "Records",
+          "type": "array"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "owner_id",
+        "epoch",
+        "index",
+        "total",
+        "digest",
+        "records"
+      ],
+      "title": "ConfigChunk",
+      "type": "object"
+    },
+    "SyncStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "disabled",
+            "fixture",
+            "pending-config",
+            "syncing",
+            "partial",
+            "stale",
+            "paused",
+            "quota",
+            "conflict",
+            "blocked",
+            "offline"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "fixture": {
+          "default": false,
+          "title": "Fixture",
+          "type": "boolean"
+        },
+        "revision": {
+          "default": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "last_success": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Success"
+        },
+        "cloud_last_success": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cloud Last Success"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage"
+        },
+        "last_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Error"
+        },
+        "pending_ack": {
+          "default": 0,
+          "title": "Pending Ack",
+          "type": "integer"
+        },
+        "pending_config": {
+          "default": 0,
+          "title": "Pending Config",
+          "type": "integer"
+        },
+        "live_enabled": {
+          "default": false,
+          "title": "Live Enabled",
+          "type": "boolean"
+        },
+        "gate_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Gate Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "SyncStatus",
+      "type": "object"
+    },
+    "AuthorityGrant": {
+      "additionalProperties": false,
+      "properties": {
+        "account_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Account Id",
+          "type": "string"
+        },
+        "generation": {
+          "minimum": 0,
+          "title": "Generation",
+          "type": "integer"
+        },
+        "authority": {
+          "enum": [
+            "local",
+            "cloud"
+          ],
+          "title": "Authority",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "account_id",
+        "generation",
+        "authority",
+        "expires_at"
+      ],
+      "title": "AuthorityGrant",
+      "type": "object"
+    }
+  }
+}

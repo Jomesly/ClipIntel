@@ -1,0 +1,35 @@
+{
+  "name": "@clipintel/web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev":"node ../../scripts/web.mjs dev",
+    "build":"node ../../scripts/web.mjs build",
+    "start":"node ../../scripts/web.mjs start",
+    "test":"node ../../scripts/test-web.mjs",
+    "typecheck":"tsc --noEmit",
+    "lint":"eslint app features tests"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.4.6",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "postcss": "8.5.25",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

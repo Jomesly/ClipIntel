@@ -1,0 +1,20 @@
+{
+  "label": "SYNTHETIC FIXTURE ONLY; no real creator or provider observation",
+  "twitch": {
+    "data": [{ "id": "SyntheticOne", "broadcaster_id": "1234", "title": "Synthetic clip", "created_at": "2026-11-29T15:58:00Z", "duration": 31.5, "video_id": "", "vod_offset": null, "view_count": 17, "language": "en" }],
+    "pagination": { "cursor": "cursor-two" }
+  },
+  "youtube_uploads": {
+    "items": [{ "id": "fixtureItem1", "snippet": { "playlistId": "UUfixture", "channelId": "UCfixture", "publishedAt": "2026-11-29T15:58:00Z", "resourceId": { "kind": "youtube#video", "videoId": "fixture01" } }, "contentDetails": { "videoId": "fixture01", "videoPublishedAt": "2026-11-29T15:58:00Z" } }],
+    "nextPageToken": "uploads-two"
+  },
+  "youtube_details": {
+    "items": [{ "id": "fixture01", "snippet": { "channelId": "UCfixture", "title": "Synthetic vlog", "publishedAt": "2026-11-29T15:58:00Z", "defaultAudioLanguage": "en", "liveBroadcastContent": "none" }, "contentDetails": { "duration": "PT1M2.5S" }, "statistics": { "viewCount": "999" }, "status": { "privacyStatus": "public" } }]
+  },
+  "expected_twitch": {
+    "provider_content_id": "SyntheticOne", "url": "https://clips.twitch.tv/SyntheticOne", "title": "Synthetic clip", "created_at": "2026-11-29T15:58:00.000Z", "duration": 31.5, "vod_id": null, "vod_offset": null, "view_count": 17, "language": "en", "availability": "available"
+  },
+  "expected_youtube": {
+    "provider_content_id": "fixture01", "url": "https://www.youtube.com/watch?v=fixture01", "title": "Synthetic vlog", "created_at": "2026-11-29T15:58:00.000Z", "duration": 62.5, "vod_id": null, "vod_offset": null, "view_count": null, "language": "en", "availability": "available"
+  }
+}

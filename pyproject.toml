@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+pythonpath = ["apps/local-worker"]
+testpaths = ["apps/local-worker/tests"]
+addopts = "-p no:cacheprovider"

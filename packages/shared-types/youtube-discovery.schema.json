@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "RefreshRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Revision"
+        }
+      },
+      "title": "RefreshRequest",
+      "type": "object"
+    }
+  },
+  "outputs": {
+    "VideoOutput": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "content_id": {
+          "title": "Content Id",
+          "type": "string"
+        },
+        "account_id": {
+          "title": "Account Id",
+          "type": "string"
+        },
+        "provider_content_id": {
+          "title": "Provider Content Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published At"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration Seconds"
+        },
+        "discovered_at": {
+          "title": "Discovered At",
+          "type": "string"
+        },
+        "discovery_date": {
+          "title": "Discovery Date",
+          "type": "string"
+        },
+        "discovery_time": {
+          "title": "Discovery Time",
+          "type": "string"
+        },
+        "reported_live_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reported Live State"
+        },
+        "actual_start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual Start"
+        },
+        "actual_end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual End"
+        },
+        "privacy_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Privacy Status"
+        },
+        "upload_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upload Status"
+        },
+        "availability": {
+          "title": "Availability",
+          "type": "string"
+        },
+        "content_type": {
+          "const": "UNKNOWN",
+          "default": "UNKNOWN",
+          "title": "Content Type",
+          "type": "string"
+        },
+        "highlight_state": {
+          "const": "not-selected",
+          "default": "not-selected",
+          "title": "Highlight State",
+          "type": "string"
+        },
+        "fixture": {
+          "title": "Fixture",
+          "type": "boolean"
+        },
+        "provenance": {
+          "enum": [
+            "provider",
+            "fixture"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "source_labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "content_id",
+        "account_id",
+        "provider_content_id",
+        "url",
+        "title",
+        "published_at",
+        "duration_seconds",
+        "discovered_at",
+        "discovery_date",
+        "discovery_time",
+        "reported_live_state",
+        "actual_start",
+        "actual_end",
+        "privacy_status",
+        "upload_status",
+        "availability",
+        "fixture",
+        "provenance",
+        "source_ids",
+        "source_labels"
+      ],
+      "title": "VideoOutput",
+      "type": "object"
+    },
+    "VideoPageOutput": {
+      "$defs": {
+        "VideoOutput": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "content_id": {
+              "title": "Content Id",
+              "type": "string"
+            },
+            "account_id": {
+              "title": "Account Id",
+              "type": "string"
+            },
+            "provider_content_id": {
+              "title": "Provider Content Id",
+              "type": "string"
+            },
+            "url": {
+              "title": "Url",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Published At"
+            },
+            "duration_seconds": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Duration Seconds"
+            },
+            "discovered_at": {
+              "title": "Discovered At",
+              "type": "string"
+            },
+            "discovery_date": {
+              "title": "Discovery Date",
+              "type": "string"
+            },
+            "discovery_time": {
+              "title": "Discovery Time",
+              "type": "string"
+            },
+            "reported_live_state": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reported Live State"
+            },
+            "actual_start": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actual Start"
+            },
+            "actual_end": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Actual End"
+            },
+            "privacy_status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Privacy Status"
+            },
+            "upload_status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Upload Status"
+            },
+            "availability": {
+              "title": "Availability",
+              "type": "string"
+            },
+            "content_type": {
+              "const": "UNKNOWN",
+              "default": "UNKNOWN",
+              "title": "Content Type",
+              "type": "string"
+            },
+            "highlight_state": {
+              "const": "not-selected",
+              "default": "not-selected",
+              "title": "Highlight State",
+              "type": "string"
+            },
+            "fixture": {
+              "title": "Fixture",
+              "type": "boolean"
+            },
+            "provenance": {
+              "enum": [
+                "provider",
+                "fixture"
+              ],
+              "title": "Provenance",
+              "type": "string"
+            },
+            "source_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Ids",
+              "type": "array"
+            },
+            "source_labels": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Source Labels",
+              "type": "array"
+            }
+          },
+          "required": [
+            "id",
+            "content_id",
+            "account_id",
+            "provider_content_id",
+            "url",
+            "title",
+            "published_at",
+            "duration_seconds",
+            "discovered_at",
+            "discovery_date",
+            "discovery_time",
+            "reported_live_state",
+            "actual_start",
+            "actual_end",
+            "privacy_status",
+            "upload_status",
+            "availability",
+            "fixture",
+            "provenance",
+            "source_ids",
+            "source_labels"
+          ],
+          "title": "VideoOutput",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/VideoOutput"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "next_cursor"
+      ],
+      "title": "VideoPageOutput",
+      "type": "object"
+    }
+  }
+}

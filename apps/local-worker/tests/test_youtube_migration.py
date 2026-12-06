@@ -66,7 +66,7 @@ def test_upgrade_v2_preserves_management_export_and_twitch_queue(artifact_dir, m
     monkeypatch.setattr(module, 'MIGRATIONS', original)
     db = open_store(path, owner)
     try:
-        assert db.conn.execute('SELECT max(version) FROM schema_migrations').fetchone()[0] == 6
+        assert db.conn.execute('SELECT max(version) FROM schema_migrations').fetchone()[0] == 7
         assert ConfigurationIO(ManagementService(db)).export_configuration() == before
         assert [tuple(r) for r in db.conn.execute('SELECT * FROM discovery_windows')] == windows
         lease = DiscoveryStore(db, provenance='fixture').claim_due(NOW, 'resumed')

@@ -121,3 +121,90 @@ def test_equivalent_uuid_spellings_cannot_bypass_asset_or_date_tombstones(artifa
         with journal.publication_fence(2,root.identity,asset_key=format_id(asset),date_key=str(uuid4())+'/2026-12-04'):pass
     with pytest.raises(ValueError,match='deleted'):
         with journal.publication_fence(2,root.identity,asset_key=str(uuid4()),date_key=format_id(entity)+'/2026-12-04'):pass
+
+
+def test_journal_pending_promotions_and_explicit_restoration_fences(artifact_dir):
+    journal, root = new_journal(artifact_dir)
+    asset_id = str(uuid4())
+    date_key = str(uuid4()) + '/2026-12-04'
+    promo_id = str(uuid4())
+    gen = journal.prepare_promotion(
+        promo_id, 0, root.identity,
+        asset_key=asset_id, date_key=date_key,
+        relative_path='Fixture/2026-12-04/Verify/Fixture_235959_abc.mp4',
+        sha256='a' * 64, byte_size=1234,
+    )
+    assert gen == 1
+    assert len(journal.pending_promotions()) == 1
+    # Unresolved pending promotion blocks normal reconcile and publication_fence!
+    dec = journal.reconcile(1, root.identity)
+    assert dec.ready is False
+    assert dec.reason == 'pending_promotion_requires_reconciliation'
+    with pytest.raises(ValueError, match='pending'):
+        with journal.publication_fence(1, root.identity, asset_key=str(uuid4()), date_key=str(uuid4()) + '/2026-12-04'):
+            pass
+    # Tampering with pending_promotions directly fails state_digest check!
+    with sqlite3.connect(journal.path) as db:
+        db.execute('UPDATE pending_promotions SET byte_size=9999 WHERE promotion_id=?', (promo_id,))
+    assert journal.reconcile(1, root.identity).ready is False
+    # Restore valid byte_size and complete promotion.
+    with sqlite3.connect(journal.path) as db:
+        db.execute('UPDATE pending_promotions SET byte_size=1234 WHERE promotion_id=?', (promo_id,))
+    gen2 = journal.complete_promotion(promo_id, 1, root.identity)
+    assert gen2 == 2
+    assert journal.pending_promotions() == []
+    assert journal.reconcile(2, root.identity).ready is True
+
+    # Tombstone blocks prepare_promotion until explicit restoration.
+    gen3 = journal.record_tombstone('asset', asset_id, 2)
+    with pytest.raises(ValueError, match='deleted'):
+        journal.prepare_promotion(
+            str(uuid4()), gen3, root.identity,
+            asset_key=asset_id, date_key=date_key,
+            relative_path='Fixture/2026-12-04/Verify/Fixture_235959_abc.mp4',
+            sha256='a' * 64, byte_size=1234,
+        )
+    with pytest.raises(ValueError):
+        journal.record_restoration('asset', asset_id, gen3, approved=False, approval_reference='ref')
+    gen4 = journal.record_restoration('asset', asset_id, gen3, approved=True, approval_reference='approved-restore-ref', evidence_ids=(str(uuid4()), str(uuid4())))
+    assert gen4 == gen3 + 1
+    assert journal.is_deleted('asset', asset_id) is False
+
+
+def test_journal_promotion_validation_and_generation_rollback_digest_detection(artifact_dir):
+    journal, root = new_journal(artifact_dir)
+    entity_id = str(uuid4())
+    date_key = f'{entity_id}/2026-12-04'
+    # I4: Reject traversal, backslash, dot segments, and mismatched date folder!
+    for bad_path in (
+        '../../outside.mp4',
+        'Fixture\\2026-12-04\\Verify\\clip.mp4',
+        'Fixture/./2026-12-04/Verify/clip.mp4',
+        'Fixture/2026-12-05/Verify/clip.mp4',
+    ):
+        with pytest.raises(ValueError):
+            journal.prepare_promotion(
+                str(uuid4()), 0, root.identity,
+                asset_key=str(uuid4()), date_key=date_key,
+                relative_path=bad_path, sha256='a' * 64, byte_size=100,
+            )
+
+    # I4: Reject inserting a second pending promotion while one is active.
+    promo1 = str(uuid4())
+    gen1 = journal.prepare_promotion(
+        promo1, 0, root.identity,
+        asset_key=str(uuid4()), date_key=date_key,
+        relative_path='Fixture/2026-12-04/Verify/clip1.mp4', sha256='a' * 64, byte_size=100,
+    )
+    with pytest.raises(ValueError, match='pending'):
+        journal.prepare_promotion(
+            str(uuid4()), gen1, root.identity,
+            asset_key=str(uuid4()), date_key=date_key,
+            relative_path='Fixture/2026-12-04/Verify/clip2.mp4', sha256='b' * 64, byte_size=100,
+        )
+    gen2 = journal.complete_promotion(promo1, gen1, root.identity)
+    assert gen2 == 2
+    # I4: Rolling back generation + last_promotion_generation together MUST fail state_digest!
+    with sqlite3.connect(journal.path) as db:
+        db.execute('UPDATE journal_identity SET generation=0, last_promotion_generation=0 WHERE singleton=1')
+    assert journal.reconcile(0, root.identity).ready is False

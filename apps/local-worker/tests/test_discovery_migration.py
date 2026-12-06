@@ -39,7 +39,7 @@ def test_upgrade_preserves_phase1_graph_and_export(artifact_dir, monkeypatch):
     db.close()
     monkeypatch.setattr(module, 'MIGRATIONS', original)
     db = open_store(path, owner)
-    assert db.conn.execute('SELECT max(version) FROM schema_migrations').fetchone()[0] == 6
+    assert db.conn.execute('SELECT max(version) FROM schema_migrations').fetchone()[0] == 7
     assert ConfigurationIO(ManagementService(db)).export_configuration() == before
     assert db.conn.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
     assert not db.conn.execute('PRAGMA foreign_key_check').fetchall()

@@ -24,7 +24,7 @@ def test_v4_upgrade_preserves_management_discovery_and_defaults_local(artifact_d
     monkeypatch.setattr(module,'MIGRATIONS',original)
     db=open_store(path,owner)
     try:
-        assert db.conn.execute('SELECT max(version) FROM schema_migrations').fetchone()[0]==6
+        assert db.conn.execute('SELECT max(version) FROM schema_migrations').fetchone()[0]==7
         assert ConfigurationIO(ManagementService(db)).export_configuration()==before
         assert SyncStore(db).authority(str(uuid4()))['authority']=='local'
         assert SyncStore(db).status()['state']=='disabled'

@@ -41,7 +41,7 @@ export default function Workspace(){
   }
   return <div className="app-shell"><a className="skip" href="#workspace">Skip to workspace</a>
     <aside className="sidebar"><a className="brand" href="/creators"><span className="brand-mark" aria-hidden="true">C</span>ClipIntel</a><p className="eyebrow">LOCAL WORKSPACE</p>
-      <nav aria-label="Management">{(Object.keys(titles) as Kind[]).map(key=><button key={key} disabled={auth!=='ready'} aria-current={kind===key?'page':undefined} onClick={()=>navigate(key)}>{titles[key]}</button>)}<button disabled={auth!=='ready'} aria-current={kind==='transfer'?'page':undefined} onClick={()=>navigate('transfer')}>Import &amp; export</button><a href="/discover">Discover</a></nav>
+      <nav aria-label="Management">{(Object.keys(titles) as Kind[]).map(key=><button key={key} disabled={auth!=='ready'} aria-current={kind===key?'page':undefined} onClick={()=>navigate(key)}>{titles[key]}</button>)}<button disabled={auth!=='ready'} aria-current={kind==='transfer'?'page':undefined} onClick={()=>navigate('transfer')}>Import &amp; export</button><a href="/discover">Discover</a><a href="/library">Library &amp; review</a></nav>
       <div className="sidebar-foot"><span className="local-dot" aria-hidden="true"/> Local data<p>Asia/Manila · PHP 0 subscriptions</p></div>
     </aside>
     <main id="workspace"><header className="topbar"><span>Creator &amp; source management</span>{auth==='ready'?<button onClick={async()=>{try{await request('/session/logout','POST');clearSession();setAuth('locked');setStatus('');}catch(err){setError(err instanceof Error?err.message:'Could not sign out.');}}}>Lock workspace</button>:<span className="badge">Private workspace</span>}</header>

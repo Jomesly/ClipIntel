@@ -8,6 +8,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import time
 from urllib.parse import urlsplit
 
@@ -161,6 +163,117 @@ def create_youtube_fixture_app():
     config.update(discovery_adapters={'youtube':FixtureYouTubeAdapter(control,clock)},
                   discovery_clock=clock,discovery_fixture_mode=True)
     return create_app(config)
+
+
+def create_media_fixture_app():
+    """Isolated import/review fixture; synthetic media and evidence never leave test artifacts."""
+    config, _ = _config()
+    config.update(discovery_clock=FixtureClock())
+
+    def runtime_factory(app_config, database, authenticated_owner):
+        from clipintel.acquisition.service import AcquisitionService, ImportTokenRegistry
+        from clipintel.acquisition.store import LocalProfileStore
+        from clipintel.acquisition.workspace import MediaWorkspace
+        from clipintel.management.service import ManagementService
+        from clipintel.management.store import open_store
+        from clipintel.media.output_validation import MediaOutputValidator
+        from clipintel.storage.journal import MediaJournal
+        from clipintel.storage.paths import inspect_root
+        from uuid import uuid4
+
+        data = _artifact_path(app_config['data_dir'])
+        repository = data / 'fixture-repository'
+        visible = data / 'visible-library'
+        imports = data / 'authorized-imports'
+        staging = data / 'private-staging'
+        backing = data / 'private-backing'
+        journal_dir = data / 'protected-journal'
+        editor = data / 'editor-output'
+        for directory in (repository, visible, imports, staging, backing, journal_dir, editor):
+            directory.mkdir(parents=True, exist_ok=True)
+        ffmpeg = shutil.which('ffmpeg')
+        if not ffmpeg:
+            raise RuntimeError('The existing FFmpeg binary is required for media fixtures.')
+
+        def video(path, seconds):
+            if path.exists():
+                return
+            result = subprocess.run([
+                ffmpeg, '-hide_banner', '-nostdin', '-y', '-f', 'lavfi', '-i', f'color=c=blue:s=320x180:r=15:d={seconds}',
+                '-f', 'lavfi', '-i', f'sine=frequency=440:sample_rate=48000:duration={seconds}', '-map', '0:v:0', '-map', '1:a:0',
+                '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28', '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', str(path),
+            ], capture_output=True, timeout=30)
+            if result.returncode:
+                raise RuntimeError('Could not generate isolated synthetic media fixture.')
+
+        video(imports / 'fixture-source.mp4', 2.0)
+        video(editor / 'fixture-source_FINAL.mp4', 1.5)
+        db = open_store(database, authenticated_owner)
+        try:
+            root_row = db.conn.execute('SELECT * FROM media_roots WHERE owner_id=? LIMIT 1', (authenticated_owner,)).fetchone()
+            if root_row is None:
+                manager = ManagementService(db)
+                group = manager.create_group({'display_name': 'Synthetic Media Group'})
+                creator = manager.create_creator({'display_name': 'Synthetic Media Creator', 'group_ids': [group['id']], 'primary_storage_group_id': group['id']})
+                inspected_visible = inspect_root(visible, repository=repository)
+                journal = MediaJournal(journal_dir, authenticated_owner, inspected_visible)
+                journal.initialize_new(confirmed_new=True)
+                root_id = str(uuid4())
+                db.conn.execute('INSERT INTO media_roots(id,owner_id,root_path,root_identity,journal_id,journal_generation) VALUES(?,?,?,?,?,0)',
+                                (root_id, authenticated_owner, str(inspected_visible.path), inspected_visible.identity, journal.journal_id))
+                profile = LocalProfileStore(db, repository=repository, visible_root=visible).create(
+                    label='Synthetic local fixture', import_root_path=imports, entity_kind='group', entity_id=group['id'],
+                    creator_ids=[creator['id']], attribution_kind='creator', now=datetime.now(timezone.utc),
+                )
+                profiles = LocalProfileStore(db, repository=repository, visible_root=visible)
+                profile, _ = profiles.add_evidence(profile['id'], {
+                    'kind': 'acquisition', 'status': 'VERIFIED', 'mechanism': 'local-import', 'scope': 'local-copy',
+                    'evidence_reference': 'fixture-only-acquisition', 'checked_at': datetime.now(timezone.utc).isoformat(),
+                }, profile['revision'])
+                profiles.add_evidence(profile['id'], {
+                    'kind': 'usage', 'status': 'VERIFIED', 'mechanism': 'local-import', 'scope': 'edit-repost',
+                    'evidence_reference': 'fixture-only-usage', 'checked_at': datetime.now(timezone.utc).isoformat(),
+                }, profile['revision'])
+            else:
+                root_id = root_row['id']
+                inspected_visible = inspect_root(Path(root_row['root_path']), repository=repository)
+                journal = MediaJournal(journal_dir, authenticated_owner, inspected_visible, journal_id=root_row['journal_id'])
+        finally:
+            db.close()
+
+        tokens = ImportTokenRegistry()
+        editor_root = inspect_root(editor, repository=repository)
+
+        def stores():
+            return open_store(database, authenticated_owner)
+
+        def services(store):
+            return AcquisitionService(
+                store, root_id, journal, staging_dir=staging, private_backing_dir=backing,
+                token_registry=tokens, repository_root=repository, origin='fixture',
+                media_budget_bytes=500_000_000, os_headroom_bytes=100_000,
+                free_bytes=lambda _path: 10_000_000_000, allow_staging_cleanup=True,
+            )
+
+        class FixtureMediaWorkspace(MediaWorkspace):
+            def list_final_files(self, clip_id):
+                item = next((row for state in ('Verify', 'Approved')
+                             for row in self.list_media(limit=100, offset=0, state=state)['items']
+                             if row['clip_id'] == clip_id), None)
+                if item is not None and item.get('relative_path'):
+                    target = editor / (Path(item['relative_path']).stem + '_FINAL.mp4')
+                    if not target.exists():
+                        shutil.copyfile(editor / 'fixture-source_FINAL.mp4', target)
+                return super().list_final_files(clip_id)
+
+        return FixtureMediaWorkspace(
+            owner_id=authenticated_owner, store_factory=stores, service_factory=services,
+            root_id=root_id, journal=journal, repository_root=repository, tokens=tokens,
+            final_output_root=editor_root, output_validator=MediaOutputValidator(repository_root=repository, max_bytes=50_000_000),
+        )
+
+    return create_app(config, media_runtime_factory=runtime_factory)
 
 
 def create_expired_twitch_fixture_app():

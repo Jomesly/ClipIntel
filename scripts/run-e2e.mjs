@@ -8,21 +8,25 @@ const discovery=args.includes('--discovery');
 const managementIsolated=args.includes('--management-isolated');
 const youtubeManual=args.includes('--youtube-manual');
 const synchronization=args.includes('--synchronization');
-if([discovery,managementIsolated,youtubeManual,synchronization].filter(Boolean).length>1)throw new Error('Choose one isolated scenario per run.');
-const testArgs=args.filter(value=>!['--discovery','--management-isolated','--youtube-manual','--synchronization'].includes(value));
+const localMedia=args.includes('--local-media');
+if([discovery,managementIsolated,youtubeManual,synchronization,localMedia].filter(Boolean).length>1)throw new Error('Choose one isolated scenario per run.');
+const testArgs=args.filter(value=>!['--discovery','--management-isolated','--youtube-manual','--synchronization','--local-media'].includes(value));
 const fixtureEnvironment={};
-if(discovery||managementIsolated||youtubeManual||synchronization){
+if(discovery||managementIsolated||youtubeManual||synchronization||localMedia){
   const readPort=(name,fallback)=>{
     const value=Number(process.env[name]??fallback);
     if(!Number.isInteger(value)||value<1024||value>65535||[3000,8765].includes(value))throw new Error(`${name} must be a dedicated loopback test port, not 3000 or 8765.`);
     return value;
   };
-  const webPort=readPort('CLIPINTEL_DISCOVERY_WEB_PORT',synchronization?3113:youtubeManual?3111:discovery?3107:3109);
-  const apiPort=readPort('CLIPINTEL_DISCOVERY_API_PORT',synchronization?8873:youtubeManual?8871:discovery?8867:8869);
+  const webPort=readPort('CLIPINTEL_DISCOVERY_WEB_PORT',localMedia?3119:synchronization?3113:youtubeManual?3111:discovery?3107:3109);
+  const apiPort=readPort('CLIPINTEL_DISCOVERY_API_PORT',localMedia?8879:synchronization?8873:youtubeManual?8871:discovery?8867:8869);
   if(webPort===apiPort)throw new Error('Discovery test ports must differ.');
   const webOrigin=`http://127.0.0.1:${webPort}`,apiOrigin=`http://127.0.0.1:${apiPort}`;
   Object.assign(fixtureEnvironment,{CLIPINTEL_TEST_WEB_ORIGIN:webOrigin,CLIPINTEL_TEST_API_ORIGIN:apiOrigin});
-  if(synchronization){
+  if(localMedia){
+    fixtureEnvironment.CLIPINTEL_E2E_LOCAL_MEDIA='1';
+    testArgs.unshift('tests/e2e/local-media.spec.ts');
+  }else if(synchronization){
     fixtureEnvironment.CLIPINTEL_E2E_SYNCHRONIZATION='1';
     testArgs.unshift('tests/e2e/synchronization.spec.ts');
   }else if(youtubeManual){

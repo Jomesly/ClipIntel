@@ -17,7 +17,7 @@ from .management.imports import ConfigurationIO
 MAX_BODY = 5_000_000
 
 
-def create_app(config, *, credential_store=None, youtube_key_store=None):
+def create_app(config, *, credential_store=None, youtube_key_store=None, media_runtime=None, media_runtime_factory=None):
     origins = {config['web_origin'],config['api_origin']}
     for origin in origins:
         parsed = urlsplit(origin)
@@ -33,6 +33,10 @@ def create_app(config, *, credential_store=None, youtube_key_store=None):
     discovery = DiscoveryRuntime(config,database,security.owner_id,credential_store=credential_store,youtube_key_store=youtube_key_store)
     from .synchronization.runtime import SyncRuntime
     synchronization=SyncRuntime(discovery)
+    if media_runtime is not None and media_runtime_factory is not None:
+        raise RuntimeError('Pass either a media runtime or its factory, not both')
+    if media_runtime_factory is not None:
+        media_runtime = media_runtime_factory(config, database, security.owner_id)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -57,12 +61,17 @@ def create_app(config, *, credential_store=None, youtube_key_store=None):
             finally:
                 synchronization.close()
                 discovery.close()
+                if media_runtime is not None and callable(getattr(media_runtime, 'close', None)):
+                    media_runtime.close()
 
     app = FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
     app.state.security = security
     app.state.config = config
     app.state.discovery = discovery
     app.state.synchronization=synchronization
+    if media_runtime is not None and getattr(media_runtime, 'owner_id', security.owner_id) != security.owner_id:
+        raise RuntimeError('Media runtime owner does not match the authenticated local owner')
+    app.state.media_runtime = media_runtime
     previews = {}
 
     @contextmanager
@@ -191,6 +200,8 @@ def create_app(config, *, credential_store=None, youtube_key_store=None):
     app.include_router(manual_router(discovery))
     from .synchronization.routes import router as synchronization_router
     app.include_router(synchronization_router(synchronization))
+    from .acquisition.routes import router as media_router
+    app.include_router(media_router(media_runtime))
 
     @app.get('/api/v1/{kind}')
     async def listing(kind: str, limit: int=100, offset: int=0, query: str='', creator_id: str|None=None, group_id: str|None=None):
